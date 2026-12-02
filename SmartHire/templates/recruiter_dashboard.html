@@ -5,19 +5,68 @@
 {% block content %}
 
 <style>
+    /* =================================
+   SMARTHIRE DASHBOARD - DARK THEME
+================================= */
+
+    :root {
+        --bg-main: #0D1024;
+        --bg-sidebar: #11162D;
+        --bg-card: #171E3A;
+        --bg-card-hover: #1D2545;
+
+        --primary: #7B4DFC;
+        --primary-hover: #6A3CE0;
+        --active-nav: #39276F;
+
+        --text-primary: #F2F5FF;
+        --text-secondary: #9CA3AF;
+        --text-muted: #78839F;
+
+        --border: #252D4A;
+        --success: #10B981;
+        --danger: #EF4444;
+
+        --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* GLOBAL */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--bg-main);
+        color: var(--text-primary);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* DASHBOARD LAYOUT */
+
     .dashboard-shell {
         display: flex;
         min-height: 100vh;
-        background: #f5f7fb;
-        color: #1e293b;
+        background: var(--bg-main);
+        color: var(--text-primary);
     }
 
+    /* SIDEBAR */
+
     .sidebar {
-        width: 245px;
-        background: #111827;
+        width: 285px;
+        background: var(--bg-sidebar);
         color: white;
         padding: 28px 18px;
         flex-shrink: 0;
+        border-right: 1px solid var(--border);
     }
 
     .brand {
@@ -28,50 +77,67 @@
     }
 
     .brand-icon {
-        background: #6366f1;
+        background: linear-gradient(135deg, #A78BFA, #6D3CF5);
         padding: 12px;
         border-radius: 12px;
         font-weight: bold;
+        box-shadow: 0 4px 15px rgba(123, 77, 252, 0.3);
     }
 
     .brand strong {
         display: block;
         font-size: 19px;
+        color: var(--text-primary);
     }
 
     .brand small {
-        color: #9ca3af;
+        color: var(--text-secondary);
     }
+
+    /* NAVIGATION */
 
     .nav-label {
         display: block;
-        color: #9ca3af;
+        color: var(--text-muted);
         font-size: 11px;
+        letter-spacing: 2px;
         text-transform: uppercase;
         margin: 20px 10px 12px;
     }
 
+    .nav-group {
+        display: flex;
+        flex-direction: column;
+    }
+
     .nav-item {
         display: block;
-        padding: 13px 15px;
+        padding: 16px 15px;
         margin-bottom: 7px;
-        color: #cbd5e1;
-        text-decoration: none;
-        border-radius: 9px;
-        transition: 0.2s;
+        color: #B7C0D5;
+        border-radius: 10px;
+        transition: all 0.2s ease;
     }
 
     .nav-item:hover,
     .nav-item.active {
-        background: #3730a3;
+        background: var(--active-nav);
         color: white;
     }
+
+    .nav-item.active {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* MAIN CONTENT */
 
     .main-content {
         flex: 1;
         min-width: 0;
-        padding: 32px;
+        padding: 45px 55px;
     }
+
+    /* HEADER */
 
     .top-header {
         display: flex;
@@ -79,50 +145,65 @@
         align-items: center;
         gap: 20px;
         flex-wrap: wrap;
-        margin-bottom: 30px;
+        margin-bottom: 35px;
     }
 
     .top-header h1 {
-        font-size: 28px;
-        margin: 0 0 8px;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 12px;
     }
 
     .top-header p {
-        color: #64748b;
+        color: var(--text-secondary);
         margin: 0;
+        font-size: 16px;
     }
 
     .header-actions {
         display: flex;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
     }
 
+    /* BUTTONS */
+
     .btn {
         display: inline-block;
-        padding: 11px 18px;
-        border-radius: 8px;
+        padding: 15px 25px;
+        border-radius: 12px;
         text-decoration: none;
         font-weight: 600;
         border: none;
         cursor: pointer;
+        transition: all 0.3s ease;
     }
 
     .btn-primary {
-        background: #4f46e5;
+        background: linear-gradient(135deg, #9855FF, #6738E8);
         color: white;
+        box-shadow: 0 5px 18px rgba(123, 77, 252, 0.25);
     }
 
     .btn-primary:hover {
-        background: #3730a3;
-        color: white;
+        background: linear-gradient(135deg, #8144F0, #5427CE);
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(123, 77, 252, 0.35);
     }
 
     .btn-outline {
-        border: 1px solid #cbd5e1;
-        color: #334155;
-        background: white;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        background: var(--bg-card);
     }
+
+    .btn-outline:hover {
+        border-color: var(--primary);
+        background: var(--bg-card-hover);
+    }
+
+    /* METRIC CARDS */
 
     .metric-grid {
         display: grid;
@@ -132,45 +213,50 @@
     }
 
     .metric {
-        background: white;
-        padding: 23px;
-        border-radius: 13px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        background: var(--bg-card);
+        padding: 25px;
+        border-radius: 17px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .metric:hover {
+        background: var(--bg-card-hover);
+        transform: translateY(-3px);
     }
 
     .metric h2 {
-        font-size: 30px;
-        margin: 15px 0 5px;
-        color: #111827;
+        font-size: 36px;
+        margin: 15px 0 8px;
+        color: var(--text-primary);
     }
 
     .metric small {
-        color: #64748b;
+        color: var(--text-secondary);
+        font-size: 14px;
     }
+
+    /* BADGES */
 
     .badge {
         display: inline-block;
         font-size: 12px;
-        padding: 6px 10px;
+        padding: 7px 12px;
         border-radius: 20px;
-        background: #eef2ff;
-        color: #4338ca;
+        background: rgba(123, 77, 252, 0.16);
+        color: #B69BFF;
     }
 
-    .charts-grid,
-    .bottom-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-bottom: 22px;
-    }
+    /* PANELS */
 
     .panel {
-        background: white;
-        border-radius: 13px;
-        padding: 23px;
+        background: var(--bg-card);
+        border-radius: 17px;
+        padding: 25px;
         margin-bottom: 22px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
         min-width: 0;
     }
 
@@ -179,89 +265,128 @@
         justify-content: space-between;
         align-items: center;
         gap: 12px;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
         flex-wrap: wrap;
     }
 
     .panel-head h3 {
         margin: 0;
-        font-size: 18px;
+        font-size: 19px;
+        color: var(--text-primary);
     }
 
-    .feed-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .feed-list li {
-        padding: 15px 0;
-        border-bottom: 1px solid #e5e7eb;
-    }
-
-    .feed-list li:last-child {
-        border-bottom: none;
-    }
-
-    .feed-list p {
-        margin: 6px 0;
-        color: #64748b;
-        font-size: 14px;
-    }
-
-    .feed-list span {
-        font-size: 13px;
-        color: #4f46e5;
-    }
-
-    .tag {
-        background: #eef2ff;
-        padding: 5px 9px;
-        border-radius: 6px;
-    }
+    /* TABLE ALIGNMENT */
 
     .table-responsive {
         overflow-x: auto;
-    }
-
-    table {
         width: 100%;
+    }
+
+    .ats-table {
+        width: 100%;
+        min-width: 760px;
+        table-layout: fixed;
         border-collapse: collapse;
-        min-width: 600px;
     }
 
-    th {
+    .ats-table th,
+    .ats-table td {
+        padding: 16px 12px;
         text-align: left;
-        padding: 14px;
-        color: #64748b;
-        font-size: 13px;
-        background: #f8fafc;
+        vertical-align: middle;
+        box-sizing: border-box;
     }
 
-    td {
-        padding: 15px 14px;
-        border-bottom: 1px solid #e5e7eb;
+    .ats-table th {
+        color: #8D98B3;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border);
+        white-space: normal;
+    }
+
+    .ats-table td {
+        border-bottom: 1px solid var(--border);
         font-size: 14px;
+        color: #D5DCEE;
+        overflow-wrap: anywhere;
     }
 
-    .score {
-        color: #059669;
-        font-weight: bold;
+    /* COLUMN WIDTHS */
+
+    .ats-table th:nth-child(1),
+    .ats-table td:nth-child(1) {
+        width: 20%;
     }
+
+    .ats-table th:nth-child(2),
+    .ats-table td:nth-child(2) {
+        width: 27%;
+    }
+
+    .ats-table th:nth-child(3),
+    .ats-table td:nth-child(3) {
+        width: 20%;
+    }
+
+    .ats-table th:nth-child(4),
+    .ats-table td:nth-child(4) {
+        width: 15%;
+    }
+
+    .ats-table th:nth-child(5),
+    .ats-table td:nth-child(5) {
+        width: 18%;
+    }
+
+    .ats-table tbody tr:hover {
+        background: rgba(123, 77, 252, 0.06);
+    }
+
+    .ats-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* ATS SCORE BADGE */
+
+    .score-badge {
+        display: inline-block;
+        color: #B69BFF;
+        font-weight: bold;
+        background: rgba(123, 77, 252, 0.15);
+        padding: 7px 12px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+    /* EMPTY STATE */
 
     .empty-state {
         text-align: center;
-        padding: 30px;
-        color: #64748b;
+        padding: 35px;
+        color: var(--text-secondary);
     }
 
+    /* RESPONSIVE DESIGN */
+
     @media(max-width: 1000px) {
+
         .metric-grid {
             grid-template-columns: repeat(2, 1fr);
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .sidebar {
+            width: 230px;
         }
     }
 
     @media(max-width: 750px) {
+
         .dashboard-shell {
             display: block;
         }
@@ -269,6 +394,8 @@
         .sidebar {
             width: auto;
             padding: 18px;
+            border-right: none;
+            border-bottom: 1px solid var(--border);
         }
 
         .brand {
@@ -277,6 +404,7 @@
 
         .nav-group {
             display: flex;
+            flex-direction: row;
             flex-wrap: wrap;
             gap: 5px;
         }
@@ -290,22 +418,38 @@
         }
 
         .main-content {
-            padding: 18px;
+            padding: 20px;
         }
 
-        .charts-grid,
-        .bottom-grid {
-            grid-template-columns: 1fr;
+        .top-header h1 {
+            font-size: 28px;
         }
     }
 
     @media(max-width: 480px) {
+
         .metric-grid {
             grid-template-columns: 1fr;
         }
 
         .top-header h1 {
             font-size: 23px;
+        }
+
+        .panel {
+            padding: 17px;
+        }
+
+        .metric {
+            padding: 20px;
+        }
+
+        .header-actions {
+            width: 100%;
+        }
+
+        .btn {
+            text-align: center;
         }
     }
 </style>
@@ -314,14 +458,18 @@
 <div class="dashboard-shell">
 
     <!-- SIDEBAR -->
+
     <aside class="sidebar">
 
         <div class="brand">
+
             <div class="brand-icon">SH</div>
+
             <div>
                 <strong>SmartHire</strong>
                 <small>Recruiter Portal</small>
             </div>
+
         </div>
 
         <nav class="nav-group">
@@ -350,12 +498,16 @@
 
 
     <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
+
         <!-- HEADER -->
+
         <header class="top-header">
 
             <div>
+
                 <h1>Recruiter Dashboard</h1>
 
                 <p>
@@ -363,6 +515,7 @@
                     {{ logged_user.name if logged_user else 'Recruiter' }}!
                     Manage recruitment and discover top candidates.
                 </p>
+
             </div>
 
             <div class="header-actions">
@@ -381,150 +534,58 @@
 
 
         <!-- DASHBOARD STATISTICS -->
+
         <section class="metric-grid">
 
+            <!-- CANDIDATES -->
+
             <div class="metric">
+
                 <span class="badge">Candidates</span>
-                <h2>{{ candidate_count | default(0) }}</h2>
+
+                <h2>
+                    {{ candidate_count | default(0) }}
+                </h2>
+
                 <small>Total Registered Candidates</small>
+
             </div>
 
+
+            <!-- RESUME ANALYSIS -->
+
             <div class="metric">
+
                 <span class="badge">Resume Analysis</span>
-                <h2>{{ results | length }}</h2>
+
+                <h2>
+                    {{ results | length }}
+                </h2>
+
                 <small>Total ATS Analyses</small>
+
             </div>
 
+
+            <!-- JOBS -->
+
             <div class="metric">
+
                 <span class="badge">Jobs</span>
-                <h2>{{ job_count | default(0) }}</h2>
+
+                <h2>
+                    {{ job_count | default(0) }}
+                </h2>
+
                 <small>Posted Job Openings</small>
-            </div>
-
-            <div class="metric">
-                <span class="badge">Applications</span>
-                <h2>{{ applications_count | default(0) }}</h2>
-                <small>Total Applications Received</small>
-            </div>
-
-            <div class="metric">
-                <span class="badge">ATS Performance</span>
-                <h2>{{ avg_ats_score | default(0) }}%</h2>
-                <small>Average ATS Score</small>
-            </div>
-
-            <div class="metric">
-                <span class="badge">Platform</span>
-                <h2>AI</h2>
-                <small>Smart Resume Screening</small>
-            </div>
-
-        </section>
-
-
-        <!-- CHARTS -->
-        <section class="charts-grid">
-
-            <div class="panel">
-
-                <div class="panel-head">
-                    <h3>Application Trend</h3>
-                </div>
-
-                <canvas id="trendChart"></canvas>
-
-            </div>
-
-            <div class="panel">
-
-                <div class="panel-head">
-                    <h3>Department Distribution</h3>
-                </div>
-
-                <canvas id="deptChart"></canvas>
 
             </div>
 
         </section>
 
 
-        <!-- ACTIVITY SECTION -->
-        <section class="bottom-grid">
+        <!-- CANDIDATE ATS RESULTS -->
 
-            <div class="panel">
-
-                <div class="panel-head">
-                    <h3>Recent Candidate Activity</h3>
-                </div>
-
-                <ul class="feed-list">
-
-                    {% for result in results[:5] %}
-
-                    <li>
-
-                        <strong>
-                            {{ result.candidate.name if result.candidate else 'Unknown Candidate' }}
-                        </strong>
-
-                        <p>
-                            Resume submitted for
-                            {{ result.job_title }}
-                        </p>
-
-                        <span>
-                            ATS Score: {{ result.score }}%
-                        </span>
-
-                    </li>
-
-                    {% else %}
-
-                    <li class="empty-state">
-                        No recent candidate activity.
-                    </li>
-
-                    {% endfor %}
-
-                </ul>
-
-            </div>
-
-
-            <div class="panel">
-
-                <div class="panel-head">
-                    <h3>Recruitment Overview</h3>
-                </div>
-
-                <ul class="feed-list">
-
-                    <li>
-                        <strong>Resume Screening</strong>
-                        <p>Review candidate resumes and ATS scores.</p>
-                        <span class="tag">AI Screening</span>
-                    </li>
-
-                    <li>
-                        <strong>Job Management</strong>
-                        <p>Create and manage available job openings.</p>
-                        <span class="tag">Recruitment</span>
-                    </li>
-
-                    <li>
-                        <strong>Application Tracking</strong>
-                        <p>Monitor applications submitted by candidates.</p>
-                        <span class="tag">Applications</span>
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </section>
-
-
-        <!-- CANDIDATE TABLE -->
         <section class="panel" id="applicants">
 
             <div class="panel-head">
@@ -537,19 +598,29 @@
 
             </div>
 
+
             <div class="table-responsive">
 
-                <table>
+                <table class="ats-table">
 
                     <thead>
+
                         <tr>
+
                             <th>Candidate Name</th>
+
                             <th>Email</th>
+
                             <th>Job Title</th>
+
                             <th>ATS Score</th>
+
                             <th>Experience Type</th>
+
                         </tr>
+
                     </thead>
+
 
                     <tbody>
 
@@ -569,8 +640,10 @@
                                 {{ result.job_title }}
                             </td>
 
-                            <td class="score">
-                                {{ result.score }}%
+                            <td>
+                                <span class="score-badge">
+                                    {{ result.score }}%
+                                </span>
                             </td>
 
                             <td>
@@ -582,9 +655,11 @@
                         {% else %}
 
                         <tr>
+
                             <td colspan="5" class="empty-state">
                                 No ATS results available yet.
                             </td>
+
                         </tr>
 
                         {% endfor %}
@@ -599,10 +674,13 @@
 
 
         <!-- QUICK ACTIONS -->
+
         <section class="panel">
 
             <div class="panel-head">
+
                 <h3>Quick Actions</h3>
+
             </div>
 
             <div class="header-actions">
@@ -623,141 +701,10 @@
 
         </section>
 
+
     </main>
 
 </div>
 
-
-<!-- CHART.JS -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-
-    document.addEventListener("DOMContentLoaded", function () {
-
-        // APPLICATION TREND
-
-        const trendCanvas =
-            document.getElementById("trendChart");
-
-        if (trendCanvas && typeof Chart !== "undefined") {
-
-            new Chart(trendCanvas, {
-
-                type: "line",
-
-                data: {
-
-                    labels: [
-                        "Jan", "Feb", "Mar", "Apr",
-                        "May", "Jun", "Jul", "Aug",
-                        "Sep", "Oct", "Nov", "Dec"
-                    ],
-
-                    datasets: [{
-
-                        label: "Applications",
-
-                        data: [
-                            5, 8, 12, 15, 18, 22,
-                            25, 28, 32, 36, 40, 45
-                        ],
-
-                        borderColor: "#4f46e5",
-
-                        backgroundColor:
-                            "rgba(79, 70, 229, 0.12)",
-
-                        fill: true,
-
-                        tension: 0.4
-
-                    }]
-
-                },
-
-                options: {
-
-                    responsive: true,
-
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    }
-
-                }
-
-            });
-
-        }
-
-
-        // DEPARTMENT DISTRIBUTION
-
-        const deptCanvas =
-            document.getElementById("deptChart");
-
-        if (deptCanvas && typeof Chart !== "undefined") {
-
-            new Chart(deptCanvas, {
-
-                type: "doughnut",
-
-                data: {
-
-                    labels: [
-                        "Engineering",
-                        "Marketing",
-                        "Design",
-                        "Finance",
-                        "HR"
-                    ],
-
-                    datasets: [{
-
-                        data: [40, 20, 15, 15, 10],
-
-                        backgroundColor: [
-                            "#4f46e5",
-                            "#9333ea",
-                            "#ec4899",
-                            "#f59e0b",
-                            "#10b981"
-                        ],
-
-                        borderWidth: 0
-
-                    }]
-
-                },
-
-                options: {
-
-                    responsive: true,
-
-                    plugins: {
-
-                        legend: {
-                            position: "bottom"
-                        }
-
-                    }
-
-                }
-
-            });
-
-        }
-
-    });
-
-</script>
 
 {% endblock %}
