@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Manage Jobs | SmartHire{% endblock %}
+{% block content %}<section class="page-wrap">
+    <div class="page-title"><span class="eyebrow">RECRUITER TOOLS</span>
+        <h1>Manage job openings</h1>
+        <p class="muted">Create a role and define the skills you want to screen for.</p>
+    </div>
+    <form method="post" class="panel form job-form"><label>Job title<input name="title" required
+                placeholder="e.g. Junior Python Developer"></label><label>Company<input name="company" required
+                placeholder="Company name"></label><label>Required skills<input name="skills" required
+                placeholder="python, flask, sql, git"></label><button class="btn primary">Publish job →</button></form>
+    <div class="panel">
+        <h3>Published jobs</h3>{% for job in jobs %}<div class="job-row">
+            <div><b>{{ job.title }}</b>
+                <p class="muted">{{ job.company }}</p>
+                <div class="chips">{% for s in job.skills %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+            </div><span class="status">Active</span>
+            <div class="card">
+                <h4>{{ job.title }}</h4>
+                <p>Company: {{ job.company }}</p>
+                <p>Skills: {{ job.skills | join(', ') }}</p>
+            </div>
+        </div>{% else %}<p class="muted">No jobs posted yet.</p>{% endfor %}
+    </div>
+</section>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Resume Analysis | SmartHire{% endblock %}
+{% block content %}<section class="page-wrap"><div class="page-title"><span class="eyebrow">RESUME INTELLIGENCE</span><h1>Analyse your resume</h1><p class="muted">Upload a text-based PDF or DOCX and tell us which role you are targeting.</p></div>
+<form method="post" enctype="multipart/form-data" class="panel upload-form"><label class="dropzone"><div class="upload-symbol">⇧</div><h3>Drop your resume here or browse</h3><p class="muted">PDF or DOCX · Maximum 5 MB</p><input type="file" name="resume" accept=".pdf,.docx" required id="resume-file"><span id="file-name" class="file-name">No file selected</span></label>
+<div class="form-grid"><label>Target job title<input name="job_title" required value="Software Developer"></label><label>Candidate type<select name="experience_type"><option value="fresher">Fresher</option><option value="experienced">Experienced</option></select></label></div>
+<label>Required skills <small class="muted">(comma-separated)</small><input name="required_skills" value="python, sql, communication, teamwork, projects"></label>
+<div class="notice">Your score is an educational estimate based on extracted text, skills and resume structure. It is not a guarantee of selection.</div>
+<button class="btn primary" type="submit">Analyse resume →</button></form></section>{% endblock %}

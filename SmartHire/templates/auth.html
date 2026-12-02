@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode == 'register' else 'Login' }} | SmartHire{% endblock %}
+{% block content %}<section class="auth-layout"><div class="auth-aside"><span class="eyebrow">WELCOME TO SMARTER HIRING</span><h1>{{ 'Build your future.' if mode == 'register' else 'Welcome back.' }}</h1><p>{{ 'Create your profile and get a clearer view of your career readiness.' if mode == 'register' else 'Sign in to continue your resume and placement journey.' }}</p><div class="aside-note">✦ <span>Clear insights. Better preparation. More confident decisions.</span></div></div>
+<div class="auth-card"><div class="auth-logo"><span class="brand-mark">S</span> SmartHire</div><h2>{{ 'Create your account' if mode == 'register' else 'Sign in to SmartHire' }}</h2><p class="muted">{{ 'Choose how you will use the platform.' if mode == 'register' else 'Enter your account details below.' }}</p>
+<form method="post" class="form">
+{% if mode == 'register' %}<label>Account type<select name="role"><option value="candidate">Candidate</option><option value="recruiter">HR / Recruiter</option></select></label><label>Full name<input name="name" required placeholder="Your full name"></label>{% endif %}
+<label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+{% if mode == 'register' %}<small class="muted">Use at least 8 characters. Your password is stored as a secure hash.</small>{% endif %}
+<button class="btn primary full" type="submit">{{ 'Create account' if mode == 'register' else 'Login' }} →</button></form>
+<p class="auth-switch">{% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Login</a>{% else %}New to SmartHire? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p></div></section>{% endblock %}

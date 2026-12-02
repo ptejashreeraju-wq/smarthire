@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% block title %}Candidate Dashboard | SmartHire{% endblock %}
+{% block content %}<div class="dashboard-shell">
+    <aside class="sidebar"><a class="side-brand" href="/">S <span>SmartHire</span></a><small>WORKSPACE</small><a
+            class="active" href="{{ url_for('candidate_dashboard') }}">▦ &nbsp; Overview</a><a
+            href="{{ url_for('upload_resume') }}">⇧ &nbsp; Resume analysis</a><a href="{{ url_for('course_list') }}">✧
+            &nbsp; Placement courses</a><a href="{{ url_for('available_jobs') }}">💼 Available Jobs</a><a href="{{ url_for('logout') }}">↪ &nbsp; Logout</a></aside>
+    <section class="dash-main">
+        <div class="dash-heading">
+            <div><span class="eyebrow">CANDIDATE WORKSPACE</span>
+                <h1>Hello, {{ user.name.split(' ')[0] }} 👋</h1>
+                <p class="muted">A clear view of your career readiness.</p>
+            </div><a class="btn primary" href="{{ url_for('upload_resume') }}">＋ Analyse resume</a>
+        </div>
+        <div class="metric-grid">
+            <div class="metric"><small>Latest ATS score</small><strong>{{ result.score if result else '—' }}{% if result
+                    %}<em>/100</em>{% endif %}</strong><span>Role match estimate</span></div>
+            <div class="metric"><small>Resume uploads</small><strong>{{ 1 if latest else 0 }}</strong><span>Latest
+                    profile activity</span></div>
+            <div class="metric"><small>Learning paths</small><strong>{{ my_enrollments|length }}</strong><span>Courses
+                    enrolled</span></div>
+        </div>
+        <div class="content-grid">
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>Latest resume insight</h3>{% if result %}<a
+                        href="{{ url_for('analysis_result', result_id=result._id|string) }}">View details →</a>{% endif
+                    %}
+                </div>{% if result %}<div class="score-row">
+                    <div class="big-score">{{ result.score }}<small>ATS SCORE</small></div>
+                    <div>
+                        <h3>{{ result.job_title }}</h3>
+                        <p class="muted">Track: {{ result.experience_type|title }}</p>
+                        <p>{{ result.matched_skills|length }} matched skills · {{ result.missing_skills|length }} skills
+                            to develop</p>
+                    </div>
+                </div>{% else %}<p class="muted">You haven't analysed a resume yet. Upload a PDF or DOCX to get started.
+                </p><a class="btn secondary" href="{{ url_for('upload_resume') }}">Upload resume</a>{% endif %}
+            </div>
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>Recommended next step</h3>
+                </div>
+                <p>Build skills that employers ask for. Your course centre includes beginner-friendly learning paths.
+                </p><a href="{{ url_for('course_list') }}" class="text-link">Explore placement courses →</a>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <h3>Your learning activity</h3><a href="{{ url_for('course_list') }}">Find courses →</a>
+            </div>{% if my_enrollments %}<div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Course</th>
+                        <th>Status</th>
+                    </tr>{% for e in my_enrollments %}<tr>
+                        <td>{{ e.course_title }}</td>
+                        <td><span class="status">{{ e.status }}</span></td>
+                    </tr>{% endfor %}
+                </table>
+            </div>{% else %}<p class="muted">No course enrollments yet.</p>{% endif %}
+        </div>
+    </section>
+</div>{% endblock %}

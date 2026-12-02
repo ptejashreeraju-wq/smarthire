@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Job Applicants | SmartHire{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+
+    <div class="page-title">
+        <span class="eyebrow">RECRUITER DASHBOARD</span>
+        <h1>Applicants for {{ job.title }}</h1>
+        <p class="muted">Company: {{ job.company }}</p>
+    </div>
+
+    <div class="panel">
+        <h3>Total Applicants: {{ applicants|length }}</h3>
+
+        {% if applicants %}
+
+        {% for item in applicants %}
+        <div class="job-card">
+
+            {% if item.candidate %}
+            <h3>
+                {{ item.candidate.get('name',
+                item.candidate.get('full_name', 'Candidate')) }}
+            </h3>
+
+            <p>
+                <strong>Email:</strong>
+                {{ item.candidate.get('email', 'Not available') }}
+            </p>
+
+            {% else %}
+            <h3>Candidate details unavailable</h3>
+            {% endif %}
+
+            <p>
+                <strong>Applied for:</strong>
+                {{ item.application.get('job_title', job.title) }}
+            </p>
+
+            <p>
+                <strong>Company:</strong>
+                {{ item.application.get('company', job.company) }}
+            </p>
+
+            <p>
+                <strong>Application date:</strong>
+                {{ item.application.get('applied_at', 'Not available') }}
+            </p>
+
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <p class="muted">No candidates have applied for this job yet.</p>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('manage_jobs') }}" class="btn btn-primary">
+        Back to Manage Jobs
+    </a>
+
+</section>
+{% endblock %}
